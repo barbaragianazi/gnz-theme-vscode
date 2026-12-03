@@ -1,0 +1,54 @@
+{
+  "name": "gnz-theme",
+  "displayName": "GNZ Theme",
+  "description": "A dark, high-contrast theme with Electric Lime accents, based on the GNZ visual identity.",
+  "version": "0.1.0",
+  "publisher": "barbaragianazi",
+  "author": {
+    "name": "Bárbara Gianazi"
+  },
+  "license": "MIT",
+  "icon": "docs/gnz-icon.png",
+  "galleryBanner": {
+    "color": "#121314",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/barbaragianazi/gnz-theme-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/barbaragianazi/gnz-theme-vscode/issues"
+  },
+  "homepage": "https://github.com/barbaragianazi/gnz-theme-vscode#readme",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "dark theme",
+    "color theme",
+    "lime",
+    "high contrast",
+    "minimal",
+    "gnz"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "GNZ Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/gnz-dark-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build-theme.mjs",
+    "check": "node scripts/build-theme.mjs --check",
+    "package": "npm run check && npx --yes @vscode/vsce package"
+  }
+}

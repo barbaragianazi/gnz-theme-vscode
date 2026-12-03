@@ -1,0 +1,6 @@
+# Documentação completa do Design System: referência privada, não publicar
+ds-gnz/
+
+# Pacotes gerados
+*.vsix
+node_modules/

@@ -1,0 +1,9 @@
+ds-gnz/**
+tokens/**
+scripts/**
+docs/**
+!docs/gnz-icon.png
+.vscode/**
+.git/**
+.gitignore
+*.vsix
