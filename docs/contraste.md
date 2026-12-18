@@ -35,19 +35,19 @@ Gerado por `scripts/build-theme.mjs`. Razões WCAG 2.x (luminância relativa sRG
 | Token | Valor | Status | Editor | Realce de linha |
 |---|---|---|---:|---:|
 | `fg.default` | #FDFDFD | oficial | 18,29:1 | 17,31:1 |
-| `fg.secondary` | #B8B8B8 | proposta | 9,38:1 | 8,88:1 |
-| `fg.muted` | #8F8F8F | proposta | 5,75:1 | 5,44:1 |
-| `fg.lineNumber` | #6E6E6E | proposta | 3,65:1 | 3,45:1 |
+| `fg.secondary` | #B8B8B8 | aprovado | 9,38:1 | 8,88:1 |
+| `fg.muted` | #8F8F8F | aprovado | 5,75:1 | 5,44:1 |
+| `fg.lineNumber` | #6E6E6E | aprovado | 3,65:1 | 3,45:1 |
 | `accent` | #CCFF00 | aprovado | 15,83:1 | 14,98:1 |
-| `feedback.error` | #FF6B6B | proposta | 6,70:1 | 6,34:1 |
-| `feedback.warning` | #FFB547 | proposta | 10,59:1 | 10,02:1 |
-| `feedback.info` | #6CB8FF | proposta | 8,80:1 | 8,33:1 |
-| `feedback.success` | #5FD38D | proposta | 9,91:1 | 9,38:1 |
-| `terminal.magenta` | #C4A7F5 | proposta | 9,03:1 | 8,55:1 |
-| `terminal.cyan` | #8CC8EC | proposta | 10,26:1 | 9,71:1 |
-| `terminal.brightRed` | #FF8A8A | proposta | 8,20:1 | 7,76:1 |
-| `terminal.brightGreen` | #7FE0A7 | proposta | 11,62:1 | 11,00:1 |
-| `terminal.brightYellow` | #FFC970 | proposta | 12,26:1 | 11,60:1 |
-| `terminal.brightBlue` | #93CBFF | proposta | 10,83:1 | 10,25:1 |
-| `terminal.brightMagenta` | #D6C1F8 | proposta | 11,38:1 | 10,77:1 |
-| `terminal.brightCyan` | #A9D8F2 | proposta | 12,22:1 | 11,56:1 |
+| `feedback.error` | #FF6B6B | aprovado | 6,70:1 | 6,34:1 |
+| `feedback.warning` | #FFB547 | aprovado | 10,59:1 | 10,02:1 |
+| `feedback.info` | #6CB8FF | aprovado | 8,80:1 | 8,33:1 |
+| `feedback.success` | #5FD38D | aprovado | 9,91:1 | 9,38:1 |
+| `terminal.magenta` | #C4A7F5 | aprovado | 9,03:1 | 8,55:1 |
+| `terminal.cyan` | #8CC8EC | aprovado | 10,26:1 | 9,71:1 |
+| `terminal.brightRed` | #FF8A8A | aprovado | 8,20:1 | 7,76:1 |
+| `terminal.brightGreen` | #7FE0A7 | aprovado | 11,62:1 | 11,00:1 |
+| `terminal.brightYellow` | #FFC970 | aprovado | 12,26:1 | 11,60:1 |
+| `terminal.brightBlue` | #93CBFF | aprovado | 10,83:1 | 10,25:1 |
+| `terminal.brightMagenta` | #D6C1F8 | aprovado | 11,38:1 | 10,77:1 |
+| `terminal.brightCyan` | #A9D8F2 | aprovado | 12,22:1 | 11,56:1 |

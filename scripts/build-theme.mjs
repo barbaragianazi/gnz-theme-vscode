@@ -103,8 +103,26 @@ for (const [k, e] of Object.entries(tokens.palette)) {
 
 if (errors.length) { console.error("Erros:\n- " + errors.join("\n- ")); process.exit(1); }
 
+// Mapa de chaves que usam a cor de destaque, lido pelo comando "GNZ: Choose Accent Color" (extension.js).
+// solid → cor cheia; alpha → cor com transparência (chave: alfa em hex); text → texto sobre o destaque
+// (recalculado pelo contraste). statusBar.debuggingForeground fica de fora: o fundo dele é o aviso
+// laranja, não o destaque.
+const NOT_ON_ACCENT = new Set(["statusBar.debuggingForeground"]);
+const accentKeys = {
+  default: resolve("accent"), foreground: resolve("accent.fg"),
+  background: resolve("surface.editor"), // para o aviso de contraste do seletor
+  feedback: { error: resolve("feedback.error"), warning: resolve("feedback.warning"), success: resolve("feedback.success") }, // para o aviso de cor parecida
+  solid: [], alpha: {}, text: [],
+};
+for (const [k, ref] of Object.entries(tokens.workbench)) {
+  const [name, alpha] = ref.split("/");
+  if (name === "accent") { if (alpha) accentKeys.alpha[k] = alpha.toUpperCase(); else accentKeys.solid.push(k); }
+  else if (name === "accent.fg" && !NOT_ON_ACCENT.has(k)) accentKeys.text.push(k);
+}
+
 const outputs = {
   "themes/gnz-dark-color-theme.json": JSON.stringify(theme, null, 2) + "\n",
+  "accent-keys.json": JSON.stringify(accentKeys, null, 2) + "\n",
   "docs/contraste.md": md,
 };
 if (process.argv.includes("--check")) {

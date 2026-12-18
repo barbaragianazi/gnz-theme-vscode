@@ -1,0 +1,56 @@
+{
+  "default": "#CCFF00",
+  "foreground": "#161616",
+  "background": "#121314",
+  "feedback": {
+    "error": "#FF6B6B",
+    "warning": "#FFB547",
+    "success": "#5FD38D"
+  },
+  "solid": [
+    "focusBorder",
+    "progressBar.background",
+    "badge.background",
+    "activityBarBadge.background",
+    "extensionBadge.remoteBackground",
+    "profileBadge.background",
+    "statusBarItem.remoteBackground",
+    "tab.activeBorderTop",
+    "editorCursor.foreground",
+    "editor.findMatchBorder",
+    "editorLineNumber.activeForeground",
+    "editorSuggestWidget.highlightForeground",
+    "editorSuggestWidget.focusHighlightForeground",
+    "activityBar.activeBorder",
+    "activityBarTop.activeBorder",
+    "list.focusOutline",
+    "list.highlightForeground",
+    "panelTitle.activeBorder",
+    "inputOption.activeBorder",
+    "button.background",
+    "pickerGroup.foreground",
+    "settings.modifiedItemIndicator",
+    "terminalCursor.foreground"
+  ],
+  "alpha": {
+    "editor.wordHighlightStrongBackground": "1F",
+    "editor.findMatchBackground": "40",
+    "editor.findMatchHighlightBackground": "1F",
+    "editorBracketMatch.background": "1A",
+    "editorBracketMatch.border": "80",
+    "editorOverviewRuler.findMatchForeground": "99",
+    "peekViewEditor.matchHighlightBackground": "33",
+    "peekViewResult.matchHighlightBackground": "33",
+    "inputOption.activeBackground": "26",
+    "button.hoverBackground": "E6",
+    "minimap.findMatchHighlight": "99"
+  },
+  "text": [
+    "badge.foreground",
+    "activityBarBadge.foreground",
+    "extensionBadge.remoteForeground",
+    "profileBadge.foreground",
+    "statusBarItem.remoteForeground",
+    "button.foreground"
+  ]
+}

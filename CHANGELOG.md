@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12-18
+
+- New command **GNZ: Choose Accent Color**: preview each color live as you move through the list, then pick a preset or any color with a built-in color picker (hex typing is optional) to replace the Electric Lime accent. Only the accent changes, and the text on it adapts for contrast. Choose **Back to Electric Lime** to undo.
+- New text color option in the picker (Automatic, Light or Dark) for the text on badges and buttons. It warns if the text will be hard to read.
+- Minimap, minimap slider, minimap gutter, toolbar (the `...` buttons on tabs), tab hover and breadcrumb picker colors are now set by the theme, using the existing palette. The minimap search highlight follows the accent color.
+- The color picker warns, live and without blocking, when a color is too dark to see on the editor background or looks like the error red, warning orange or success green. It shows one warning at a time, the most important one.
+- The command, the color picker and its messages follow the VS Code display language: English, plus Brazilian Portuguese.
+- README: how to get the square, classic bars with `"workbench.experimental.modernUI": false`.
+
 ## 0.1.0 — 2026-12-02
 
 First release.

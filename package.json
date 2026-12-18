@@ -1,8 +1,8 @@
 {
   "name": "gnz-theme",
   "displayName": "GNZ Theme",
-  "description": "A dark, high-contrast theme with Electric Lime accents, based on the GNZ visual identity.",
-  "version": "0.1.0",
+  "description": "A dark, high-contrast theme with Electric Lime accents, based on the GNZ visual identity. Pick any accent color with one command.",
+  "version": "0.2.0",
   "publisher": "barbaragianazi",
   "author": {
     "name": "Bárbara Gianazi"
@@ -44,11 +44,20 @@
         "uiTheme": "vs-dark",
         "path": "./themes/gnz-dark-color-theme.json"
       }
+    ],
+    "commands": [
+      {
+        "command": "gnz.chooseAccentColor",
+        "title": "%gnz.chooseAccentColor.title%"
+      }
     ]
   },
   "scripts": {
     "build": "node scripts/build-theme.mjs",
     "check": "node scripts/build-theme.mjs --check",
-    "package": "npm run check && npx --yes @vscode/vsce package"
-  }
+    "package": "npm run check && npm test && npx --yes @vscode/vsce package",
+    "test": "node scripts/test-accent.mjs"
+  },
+  "main": "./extension.js",
+  "l10n": "./l10n"
 }
