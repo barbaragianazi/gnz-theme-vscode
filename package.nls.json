@@ -1,3 +1,15 @@
 {
-  "gnz.chooseAccentColor.title": "GNZ: Choose Accent Color"
+  "gnz.chooseAccentColor.title": "GNZ: Choose Accent Color",
+  "gnz.openGuide.title": "GNZ: Open Getting Started Guide",
+  "walkthrough.title": "Welcome to GNZ Theme",
+  "walkthrough.description": "A dark theme with one accent color that you can change. Three quick steps.",
+  "walkthrough.theme.title": "Apply the theme",
+  "walkthrough.theme.description": "Pick **GNZ Dark** from the list.\n[Choose color theme](command:workbench.action.selectTheme)",
+  "walkthrough.theme.alt": "GNZ Theme logo",
+  "walkthrough.accent.title": "Choose your accent color",
+  "walkthrough.accent.description": "Electric Lime is the GNZ brand color, but you can use any color. The editor changes as you move through the options, and you keep the one you like.\n[Choose accent color](command:gnz.chooseAccentColor)",
+  "walkthrough.accent.alt": "GNZ Theme logo",
+  "walkthrough.square.title": "Square bars (optional)",
+  "walkthrough.square.description": "If you prefer the classic square, flat bars to the rounded modern look, turn off the modern UI setting.\n[Open the setting](command:workbench.action.openSettings?%5B%22workbench.experimental.modernUI%22%5D)",
+  "walkthrough.square.alt": "GNZ Theme logo"
 }

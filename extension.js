@@ -162,9 +162,25 @@ async function chooseAccent(vscode) {
   qp.show();
 }
 
+const WALKTHROUGH = "barbaragianazi.gnz-theme#gnz.gettingStarted";
+
 function activate(context) {
   const vscode = require("vscode");
-  context.subscriptions.push(vscode.commands.registerCommand("gnz.chooseAccentColor", () => chooseAccent(vscode)));
+  const t = vscode.l10n.t;
+  const openGuide = () => vscode.commands.executeCommand("workbench.action.openWalkthrough", WALKTHROUGH, false);
+  context.subscriptions.push(
+    vscode.commands.registerCommand("gnz.chooseAccentColor", () => chooseAccent(vscode)),
+    vscode.commands.registerCommand("gnz.openGuide", openGuide)
+  );
+
+  // Uma única vez por instalação: convida para o guia, sem abrir nada sozinho
+  if (!context.globalState.get("gnz.guideOffered")) {
+    context.globalState.update("gnz.guideOffered", true);
+    const open = t("Open guide");
+    vscode.window
+      .showInformationMessage(t("GNZ Theme: want a quick tour of the accent color and the layout options?"), open, t("Not now"))
+      .then((choice) => { if (choice === open) openGuide(); });
+  }
 }
 
 function deactivate() {}

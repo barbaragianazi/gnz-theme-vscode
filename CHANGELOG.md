@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-18
+
+- New **Getting Started guide** (Welcome page → Walkthroughs → GNZ Theme, or the command **GNZ: Open Getting Started Guide**). Three steps with buttons: apply the theme, choose the accent color, and turn off the modern UI for square bars. In English and Brazilian Portuguese.
+- After installing or updating, a single notification offers the guide. It never opens by itself and is not shown again.
+
 ## 0.2.0 — 2026-12-18
 
 - New command **GNZ: Choose Accent Color**: preview each color live as you move through the list, then pick a preset or any color with a built-in color picker (hex typing is optional) to replace the Electric Lime accent. Only the accent changes, and the text on it adapts for contrast. Choose **Back to Electric Lime** to undo.

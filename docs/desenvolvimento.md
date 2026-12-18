@@ -13,6 +13,7 @@ Notas técnicas para manter e publicar o tema. O README da raiz é a página pú
 | `accent-keys.json` | Gerado. Lista as chaves do tema que usam a cor de destaque. Lido por `extension.js`. Não editar à mão |
 | `extension.js` | Comando "GNZ: Choose Accent Color": grava as cores em `workbench.colorCustomizations["[GNZ Dark]"]` nas configurações do usuário |
 | `package.nls*.json`, `l10n/bundle.l10n.pt-br.json` | Traduções para português (Brasil). O inglês é a base: no código, os textos são a própria chave da tradução. Texto novo precisa entrar no `bundle.l10n.pt-br.json` (o `npm test` falha se faltar ou sobrar) |
+| `package.json` → `walkthroughs` | Guia de boas-vindas (3 passos com botões). Os textos ficam em `package.nls.json` e `package.nls.pt-br.json`. A notificação de convite, mostrada uma vez, está no `activate` de `extension.js` |
 | `picker.html.js` | HTML do seletor de cores (painel webview, desenhado em canvas, sem dependências) |
 | `scripts/test-accent.mjs` | Testes da lógica de cor de destaque (`npm test`), sem abrir o VS Code |
 | `themes/gnz-dark-color-theme.json` | Tema gerado. Não editar à mão. |
@@ -45,6 +46,10 @@ Para alterar uma cor, edite `tokens/vscode-semantic.json` e rode `npm run build`
 4. Em https://marketplace.visualstudio.com/manage/publishers/barbaragianazi, clique em **⋯** ao lado da extensão → **Update** e envie o `.vsix`.
 
 O pacote leva o tema, `extension.js`, `accent-keys.json`, o README, o CHANGELOG, a licença, o aviso de terceiros e o ícone (ver `.vscodeignore`).
+
+## Testar o guia de boas-vindas
+
+Abra o guia a qualquer momento com `Ctrl+Shift+P` → **GNZ: Abrir o guia de boas-vindas** (ou *Welcome → Walkthroughs*). A notificação de convite aparece só uma vez por instalação (guardada em `globalState`), então não vai reaparecer nos próximos F5. Os passos 1 e 2 abrem a escolha de tema e o nosso seletor. O passo 3 abre a configuração `modernUI`.
 
 ## Testar o português (e voltar ao inglês)
 

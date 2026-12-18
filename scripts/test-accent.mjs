@@ -1,7 +1,7 @@
 // Testes da lógica de cor de destaque (extension.js), sem abrir o VS Code.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 const require = createRequire(import.meta.url);
 const x = require("../extension.js");
 const theme = JSON.parse(readFileSync(new URL("../themes/gnz-dark-color-theme.json", import.meta.url), "utf8"));
@@ -74,5 +74,12 @@ assert.equal(x.removeOverrides(x.mergeCustomizations({}, lime))["[GNZ Dark]"], u
   assert.deepEqual(Object.keys(nls), Object.keys(nlsPt));
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
   for (const c of pkg.contributes.commands) assert.ok(/^%(.+)%$/.test(c.title) && RegExp.$1 in nls, `título sem tradução: ${c.command}`);
+  const refs = [...JSON.stringify(pkg).matchAll(/"%([^"%]+)%"/g)].map((m) => m[1]);
+  for (const k of refs) { assert.ok(k in nls, `falta em package.nls.json: ${k}`); assert.ok(k in nlsPt, `falta em package.nls.pt-br.json: ${k}`); }
+  for (const k of Object.keys(nls)) assert.ok(refs.includes(k), `texto sobrando em package.nls.json: ${k}`);
+  // cada passo do guia aponta para comandos que existem
+  const cmds = new Set(pkg.contributes.commands.map((c) => c.command));
+  for (const k of Object.keys(nls)) for (const m of String(nls[k]).matchAll(/\(command:(gnz\.[\w.]+)/g)) assert.ok(cmds.has(m[1]), `guia usa comando inexistente: ${m[1]}`);
+  for (const w of pkg.contributes.walkthroughs) for (const s of w.steps) assert.ok(existsSync(new URL("../" + s.media.image, import.meta.url)), `imagem do guia inexistente: ${s.media.image}`);
 }
 console.log("OK: testes da cor de destaque passaram.");

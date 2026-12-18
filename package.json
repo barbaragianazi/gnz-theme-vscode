@@ -2,7 +2,7 @@
   "name": "gnz-theme",
   "displayName": "GNZ Theme",
   "description": "A dark, high-contrast theme with Electric Lime accents, based on the GNZ visual identity. Pick any accent color with one command.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "barbaragianazi",
   "author": {
     "name": "Bárbara Gianazi"
@@ -49,6 +49,55 @@
       {
         "command": "gnz.chooseAccentColor",
         "title": "%gnz.chooseAccentColor.title%"
+      },
+      {
+        "command": "gnz.openGuide",
+        "title": "%gnz.openGuide.title%"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "gnz.gettingStarted",
+        "title": "%walkthrough.title%",
+        "description": "%walkthrough.description%",
+        "steps": [
+          {
+            "id": "theme",
+            "title": "%walkthrough.theme.title%",
+            "description": "%walkthrough.theme.description%",
+            "media": {
+              "image": "docs/gnz-icon.png",
+              "altText": "%walkthrough.theme.alt%"
+            },
+            "completionEvents": [
+              "onCommand:workbench.action.selectTheme"
+            ]
+          },
+          {
+            "id": "accent",
+            "title": "%walkthrough.accent.title%",
+            "description": "%walkthrough.accent.description%",
+            "media": {
+              "image": "docs/gnz-icon.png",
+              "altText": "%walkthrough.accent.alt%"
+            },
+            "completionEvents": [
+              "onCommand:gnz.chooseAccentColor"
+            ]
+          },
+          {
+            "id": "square",
+            "title": "%walkthrough.square.title%",
+            "description": "%walkthrough.square.description%",
+            "media": {
+              "image": "docs/gnz-icon.png",
+              "altText": "%walkthrough.square.alt%"
+            },
+            "completionEvents": [
+              "onSettingChanged:workbench.experimental.modernUI"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -59,5 +108,8 @@
     "test": "node scripts/test-accent.mjs"
   },
   "main": "./extension.js",
-  "l10n": "./l10n"
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onStartupFinished"
+  ]
 }

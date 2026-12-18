@@ -12,6 +12,10 @@ A dark, high-contrast theme for Visual Studio Code, based on the GNZ visual iden
 2. Search for **GNZ Theme** and click **Install**.
 3. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`), run **Preferences: Color Theme** and choose **GNZ Dark**.
 
+## Getting started
+
+After installing, open the guide from **Welcome → Walkthroughs → GNZ Theme**, or run **GNZ: Open Getting Started Guide** in the Command Palette. It has a button for each step below.
+
 ## Choose your own accent color
 
 The Electric Lime is the GNZ brand color, but you can swap it for any color you like. Only the accent changes. Everything else in the theme stays the same.
