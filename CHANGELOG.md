@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-28
+
+- New icon, also shown in the Getting Started guide.
+- New README, now with a full Brazilian Portuguese version.
+
 ## 0.3.0 — 2026-12-18
 
 - New **Getting Started guide** (Welcome page → Walkthroughs → GNZ Theme, or the command **GNZ: Open Getting Started Guide**). Three steps with buttons: apply the theme, choose the accent color, and turn off the modern UI for square bars. In English and Brazilian Portuguese.

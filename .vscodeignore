@@ -2,8 +2,9 @@ ds-gnz/**
 tokens/**
 scripts/**
 docs/**
-!docs/gnz-icon.png
+!docs/images/icon-gnz-theme.png
 .vscode/**
 .git/**
+.github/**
 .gitignore
 *.vsix

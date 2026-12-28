@@ -1,72 +1,100 @@
-# GNZ Theme
+<h1 align="center">GNZ Theme</h1>
 
-A dark, high-contrast theme for Visual Studio Code, based on the GNZ visual identity.
+<p align="center"><b>Seu código em foco. A cor de destaque, você escolhe.</b></p>
 
-- **One calm background.** The editor, sidebar, tabs, panel and status bar share the same deep tone (`#121314`), so the screen reads as one continuous surface. Section dividers are kept deliberately subtle.
-- **Electric Lime, used sparingly.** `#CCFF00` marks what matters: badges, the active tab, the cursor, focus and primary buttons.
-- **Familiar syntax colors.** Code keeps the default VS Code (Dark+ / Dark Modern) highlighting, so nothing changes in how you read it.
+O **GNZ Theme** é um tema escuro de alto contraste para o VS Code. A interface inteira usa um só fundo escuro, e a cor aparece apenas onde ajuda: na aba ativa, no cursor, nas notificações e nos botões principais.
 
-## Install
+*[English version below](#in-english)*
 
-1. Open the **Extensions** view (`Ctrl+Shift+X` / `Cmd+Shift+X`).
-2. Search for **GNZ Theme** and click **Install**.
-3. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`), run **Preferences: Color Theme** and choose **GNZ Dark**.
+- 🌑 **Um fundo só.** Editor, barra lateral, abas, painel e barra de status usam o mesmo tom (`#121314`), com divisórias discretas.
+- 🎨 **Destaque do seu jeito.** O padrão é o Electric Lime (`#CCFF00`), e você troca por qualquer cor com um comando. [Veja como](#escolha-a-sua-cor-de-destaque).
+- 👀 **Prévia ao vivo.** O editor muda enquanto você passa pelas cores. Não gostou? `Esc` desfaz.
+- 🔤 **Sintaxe familiar.** O código mantém as cores padrão do VS Code (Dark+ / Dark Modern).
+- 🌎 **Em português e inglês.** Os comandos e o guia seguem o idioma do seu VS Code.
 
-## Getting started
+## Como instalar
 
-After installing, open the guide from **Welcome → Walkthroughs → GNZ Theme**, or run **GNZ: Open Getting Started Guide** in the Command Palette. It has a button for each step below.
+1. No VS Code, abra a aba de extensões (`Ctrl+Shift+X` ou `Cmd+Shift+X`) e procure por **GNZ Theme**.
 
-## Choose your own accent color
+2. Na página da extensão, deixe **Atualização Automática** marcada e clique em **Instalar**.
 
-The Electric Lime is the GNZ brand color, but you can swap it for any color you like. Only the accent changes. Everything else in the theme stays the same.
+3. Abra a paleta de comandos (`Ctrl+Shift+P` ou `Cmd+Shift+P`), rode **Preferências: Tema de Cores** e escolha **GNZ Dark**.
 
-1. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
-2. Run **GNZ: Choose Accent Color**.
-3. Move through the list with the arrow keys: the colors preview live. Press `Enter` to keep one, or `Esc` to cancel and go back to what you had.
-4. For any other color, choose **Pick any color…**. A color picker opens beside your editor: drag in the square, move the hue slider, or type a hex if you have one. It previews as you move.
+Na primeira vez, um aviso oferece um guia rápido, com um botão para cada passo. Para abrir o guia depois, rode **GNZ: Abrir o guia de boas-vindas**.
 
-The text on top of the accent (notification badges, buttons) switches between dark and light automatically, so it stays readable. If you prefer to choose, use **Text on the accent color** in the picker: Automatic, Light or Dark. The picker warns you when the text you picked will be hard to read. To go back, run the same command and choose **Back to Electric Lime**.
+## Escolha a sua cor de destaque
 
-The command is available in English and Brazilian Portuguese, following the display language of your VS Code.
+Só o destaque muda. O resto do tema continua igual.
 
-The command saves its colors in your user settings, under `workbench.colorCustomizations` → `"[GNZ Dark]"`, and only touches the accent keys. Your other customizations are kept.
+1. Abra a paleta de comandos e rode **GNZ: Escolher cor de destaque**.
+2. Passe pela lista com as setas para ver a prévia. `Enter` mantém a cor e `Esc` cancela.
 
-## Square bars (classic layout)
+3. Quer outra cor? Escolha **Escolher qualquer cor…**. O seletor abre ao lado do editor: arraste no quadro, mova o matiz ou digite o código hexadecimal.
 
-Recent versions of VS Code have a more modern look, with rounded, floating panels. If you prefer the square, flat bars, turn that off in your `settings.json`:
+- **Texto legível:** o texto das notificações e dos botões fica claro ou escuro conforme a cor. No seletor, você também pode definir isso em **Cor do texto sobre o destaque**.
+- **Avisos:** o seletor avisa quando a cor é escura demais, dificulta a leitura ou se parece com as cores de erro, alerta ou sucesso.
+- **Para voltar ao original:** rode o mesmo comando e escolha **Voltar ao Electric Lime**.
+- **Suas configurações:** a cor fica no seu `settings.json`, em `workbench.colorCustomizations` → `"[GNZ Dark]"`. As suas outras personalizações são mantidas.
+
+## Barras quadradas ou arredondadas
+
+As versões recentes do VS Code têm um visual moderno, com painéis arredondados. O tema funciona nos dois.
+
+Para usar as barras quadradas, abra as configurações (`Ctrl+,` ou `Cmd+,`), busque por `modernUI` e desmarque a opção. Ou coloque no `settings.json`:
 
 ```json
 "workbench.experimental.modernUI": false
 ```
 
-Or open **Settings** (`Ctrl+,`), search for `modernUI` and untick it. Set it back to `true` (or remove the line) to return to the modern look. This is a VS Code setting, not part of the theme, and it is marked experimental, so VS Code may rename or remove it in a future version.
+Essa configuração é do VS Code, não do tema. Ela é experimental e pode mudar de nome em versões futuras.
 
-## Palette
+## Comandos
 
-| Color | Hex | Used for |
-|---|---|---|
-| Electric Lime | `#CCFF00` | Accents |
-| Carbon Black | `#161616` | Text on lime, section dividers |
-| Asphalt Gray | `#434343` | Selection, borders of inputs and popups |
-| Off-White | `#FDFDFD` | Main text |
-| Background | `#121314` | Editor and workbench |
+Abra a paleta (`Ctrl+Shift+P` ou `Cmd+Shift+P`) e digite "GNZ":
 
-## Feedback
+| Comando | O que faz |
+| --- | --- |
+| **GNZ: Escolher cor de destaque** | Troca a cor de destaque, com prévia ao vivo |
+| **GNZ: Abrir o guia de boas-vindas** | Abre o guia de três passos |
 
-Found something that looks off? [Open an issue](https://github.com/barbaragianazi/gnz-theme-vscode/issues).
+## Paleta
+
+| Cor | Hex | Onde aparece |
+| --- | --- | --- |
+| Electric Lime | `#CCFF00` | Destaques |
+| Carbon Black | `#161616` | Texto sobre o lime e divisórias |
+| Asphalt Gray | `#434343` | Seleção, bordas de campos e janelas |
+| Off-White | `#FDFDFD` | Texto principal |
+| Fundo | `#121314` | Editor e interface |
+
+## Dúvidas ou problemas?
+
+[Abra uma issue](https://github.com/barbaragianazi/gnz-theme-vscode/issues). Se puder, mande um print.
 
 ---
 
-## Em português
+## In English
 
-Tema escuro de alto contraste para o VS Code, baseado na identidade visual GNZ. Usa um único fundo escuro (`#121314`) em toda a interface, com destaques pontuais em Electric Lime (`#CCFF00`) e as cores de sintaxe padrão do VS Code.
+**GNZ Theme** is a dark, high-contrast theme for VS Code. The whole interface shares one dark background (`#121314`), Electric Lime (`#CCFF00`) marks what matters, and code keeps the default VS Code syntax colors (Dark+ / Dark Modern).
 
-**Instalação:** abra a aba de extensões, busque **GNZ Theme**, instale e selecione **GNZ Dark** em *Preferences: Color Theme*.
+**Install:** open the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`), search for **GNZ Theme**, keep **Auto Update** checked and click **Install**. Then open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`), run **Preferences: Color Theme** and choose **GNZ Dark**.
 
-**Cor de destaque:** o Electric Lime é a cor da marca, mas você pode trocar. Abra a paleta de comandos (`Ctrl+Shift+P`), rode **GNZ: Choose Accent Color** e escolha uma cor pronta ou use **Pick any color…**, que abre um seletor de cores (a hexadecimal é opcional). Só o destaque muda. Para voltar, rode o mesmo comando e escolha **Back to Electric Lime**.
+**Choose your accent color:** run **GNZ: Choose Accent Color**.
 
-**Barras quadradas:** se preferir o visual clássico, com barras quadradas, em vez do visual moderno com painéis arredondados do VS Code, coloque no `settings.json`: `"workbench.experimental.modernUI": false`. Ou busque `modernUI` nas configurações e desmarque. É uma configuração experimental do VS Code, não do tema, e o nome pode mudar em versões futuras.
+- Move through the list with the arrow keys to preview each color live. `Enter` keeps it, `Esc` cancels.
+- **Pick any color…** opens a color picker beside your editor. Typing a hex is optional.
+- Text on badges and buttons turns dark or light automatically, or you can set it in the picker. The picker warns you when a color is hard to read or looks like the error, warning or success colors.
+- **Back to Electric Lime** restores the default.
+- Colors are saved in your user settings, under `workbench.colorCustomizations` → `"[GNZ Dark]"`. Your other customizations are kept.
 
-## License
+**Square bars:** if you prefer the classic layout to the rounded modern one, set `"workbench.experimental.modernUI": false` in your `settings.json`. This is an experimental VS Code setting, not part of the theme, and its name may change.
 
-[MIT](LICENSE). Syntax colors from Visual Studio Code, © Microsoft Corporation, MIT. See [ThirdPartyNotices.txt](ThirdPartyNotices.txt).
+**Guide:** run **GNZ: Open Getting Started Guide** for a three-step tour. Commands and guide are available in English and Brazilian Portuguese, following your VS Code display language.
+
+Questions or problems? [Open an issue](https://github.com/barbaragianazi/gnz-theme-vscode/issues).
+
+---
+
+## Licença / License
+
+[MIT](LICENSE). Cores de sintaxe do Visual Studio Code / Syntax colors from Visual Studio Code, © Microsoft Corporation, MIT. [ThirdPartyNotices.txt](ThirdPartyNotices.txt).

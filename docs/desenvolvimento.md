@@ -18,9 +18,10 @@ Notas técnicas para manter e publicar o tema. O README da raiz é a página pú
 | `scripts/test-accent.mjs` | Testes da lógica de cor de destaque (`npm test`), sem abrir o VS Code |
 | `themes/gnz-dark-color-theme.json` | Tema gerado. Não editar à mão. |
 | `docs/marca.md` | Cores oficiais e direção visual |
-| `docs/decisoes.md` | Registro de aprovações |
 | `docs/contraste.md` | Relatório de contraste WCAG gerado no build |
-| `docs/gnz-icon.png` | Ícone da extensão (128×128 px) |
+| `docs/images/icon-gnz-theme.png` | Ícone da extensão (1024×1024 px), usado também no guia de boas-vindas |
+| `docs/images/` (demais arquivos) | Imagens do README. Não vão no pacote: o README aponta para a branch `main` no GitHub |
+| `.github/workflows/publish.yml` | Publica a extensão quando uma release sai no GitHub |
 
 ## Uso
 
@@ -38,12 +39,30 @@ Para testar, abra esta pasta no VS Code, pressione **F5** ("Testar tema GNZ") e,
 
 Para alterar uma cor, edite `tokens/vscode-semantic.json` e rode `npm run build`.
 
-## Publicar uma nova versão (upload manual)
+## Publicar uma nova versão
+
+A publicação é automática, pelo Trusted Publishing do Marketplace, sem senha nem token.
 
 1. Faça as alterações e rode `npm run build`.
-2. Suba a versão em `package.json` (por exemplo, 0.1.0 → 0.1.1) e registre a mudança em `CHANGELOG.md`.
-3. Rode `npm run package`. O comando confere o tema e gera `gnz-theme-<versão>.vsix`.
-4. Em https://marketplace.visualstudio.com/manage/publishers/barbaragianazi, clique em **⋯** ao lado da extensão → **Update** e envie o `.vsix`.
+2. Suba a versão em `package.json` (por exemplo, 0.3.1 → 0.3.2) e registre a mudança em `CHANGELOG.md`.
+3. Rode `npm run package` para conferir o tema, os testes e o conteúdo do pacote.
+4. Envie tudo para a branch `main`.
+5. No GitHub, crie uma release com a tag `v<versão>` (por exemplo, `v0.3.2`) e publique. Se a tag não bater com a versão do `package.json`, a publicação para.
+6. Acompanhe na aba **Actions**.
+
+### Configuração do Trusted Publishing (uma vez só)
+
+Em https://marketplace.visualstudio.com/manage, abra o publisher `barbaragianazi` → **Trusted Publishing** → **Create**:
+
+| Campo | Valor |
+|---|---|
+| Policy name | `GNZ Theme` |
+| Repository owner | `barbaragianazi` |
+| Repository | `gnz-theme-vscode` |
+| Workflow | `publish.yml` |
+| Environment | deixar vazio |
+
+Se a publicação automática falhar, dá para enviar o `.vsix` à mão na mesma página: **⋯** ao lado da extensão → **Update**.
 
 O pacote leva o tema, `extension.js`, `accent-keys.json`, o README, o CHANGELOG, a licença, o aviso de terceiros e o ícone (ver `.vscodeignore`).
 

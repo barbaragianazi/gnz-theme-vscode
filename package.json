@@ -2,13 +2,13 @@
   "name": "gnz-theme",
   "displayName": "GNZ Theme",
   "description": "A dark, high-contrast theme with Electric Lime accents, based on the GNZ visual identity. Pick any accent color with one command.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "barbaragianazi",
   "author": {
     "name": "Bárbara Gianazi"
   },
   "license": "MIT",
-  "icon": "docs/gnz-icon.png",
+  "icon": "docs/images/icon-gnz-theme.png",
   "galleryBanner": {
     "color": "#121314",
     "theme": "dark"
@@ -66,7 +66,7 @@
             "title": "%walkthrough.theme.title%",
             "description": "%walkthrough.theme.description%",
             "media": {
-              "image": "docs/gnz-icon.png",
+              "image": "docs/images/icon-gnz-theme.png",
               "altText": "%walkthrough.theme.alt%"
             },
             "completionEvents": [
@@ -78,7 +78,7 @@
             "title": "%walkthrough.accent.title%",
             "description": "%walkthrough.accent.description%",
             "media": {
-              "image": "docs/gnz-icon.png",
+              "image": "docs/images/icon-gnz-theme.png",
               "altText": "%walkthrough.accent.alt%"
             },
             "completionEvents": [
@@ -90,7 +90,7 @@
             "title": "%walkthrough.square.title%",
             "description": "%walkthrough.square.description%",
             "media": {
-              "image": "docs/gnz-icon.png",
+              "image": "docs/images/icon-gnz-theme.png",
               "altText": "%walkthrough.square.alt%"
             },
             "completionEvents": [
