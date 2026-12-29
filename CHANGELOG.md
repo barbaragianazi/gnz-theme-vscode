@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3 — 2026-12-28
+
+- The commands now start with **GNZ Theme** in the Command Palette: **GNZ Theme: Choose Accent Color** and **GNZ Theme: Open Getting Started Guide**.
+- README: screenshots of the installation, and a note on reloading the window to see the commands in your language.
+
 ## 0.3.2 — 2026-12-28
 
 - The theme now has the same name as the extension, **GNZ Theme**, in the color theme list. If you already use it, your settings are updated automatically.

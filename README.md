@@ -8,29 +8,54 @@ O **GNZ Theme** é um tema escuro de alto contraste para o VS Code. A interface 
 
 ## Destaques
 
+<table>
+<tr>
+<td>
+
 - 🌑 **Um fundo só.** Editor, barra lateral, abas, painel e barra de status usam o mesmo tom (`#121314`), com divisórias discretas.
 - 🎨 **Destaque do seu jeito.** O padrão é o Electric Lime (`#CCFF00`), e você troca por qualquer cor com um comando. [Veja como](#escolha-a-sua-cor-de-destaque).
 - 👀 **Prévia ao vivo.** O editor muda enquanto você passa pelas cores. Não gostou? `Esc` desfaz.
 - 🔤 **Sintaxe familiar.** O código mantém as cores padrão do VS Code (Dark+ / Dark Modern).
 - 🌎 **Em português e inglês.** Os comandos e o guia seguem o idioma do seu VS Code.
 
+</td>
+<td width="60">
+<img src="https://raw.githubusercontent.com/barbaragianazi/gnz-theme-vscode/main/docs/images/vscode-gnz-theme.png" alt="Barra lateral do VS Code com o GNZ Theme: fundo escuro, ícone ativo e notificação em Electric Lime" width="58">
+</td>
+</tr>
+</table>
+
 ## Como instalar
 
 1. No VS Code, abra a aba de extensões (`Ctrl+Shift+X` ou `Cmd+Shift+X`) e procure por **GNZ Theme**.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/barbaragianazi/gnz-theme-vscode/main/docs/images/search.png" alt="Busca por GNZ Theme na aba de extensões do VS Code" width="372">
+</p>
+
 2. Na página da extensão, deixe **Atualização Automática** marcada e clique em **Instalar**.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/barbaragianazi/gnz-theme-vscode/main/docs/images/extension-page.png" alt="Página do GNZ Theme com o botão Instalar e a opção Atualização Automática marcada" width="700">
+</p>
 
 3. **Aplique o tema.** O VS Code não troca as cores sozinho: logo após instalar, ele costuma abrir a lista de temas. Escolha **GNZ Theme**. Só precisa fazer isso uma vez.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/barbaragianazi/gnz-theme-vscode/main/docs/images/choose-theme.png" alt="Lista de temas do VS Code com o GNZ Theme selecionado" width="600">
+</p>
+
 A lista não abriu? Abra a paleta de comandos (`Ctrl+Shift+P` ou `Cmd+Shift+P`), rode **Preferências: Tema de Cores** e escolha **GNZ Theme**.
 
-Na primeira vez, um aviso oferece um guia rápido, com um botão para cada passo. Para abrir o guia depois, rode **GNZ: Abrir o guia de boas-vindas**.
+4. **Recarregue a janela.** Na paleta de comandos, rode **Desenvolvedor: Recarregar a Janela**. Assim os comandos do tema aparecem no idioma do seu VS Code.
+
+Na primeira vez, um aviso oferece um guia rápido, com um botão para cada passo. Para abrir o guia depois, rode **GNZ Theme: Abrir o guia de boas-vindas**.
 
 ## Escolha a sua cor de destaque
 
 Só o destaque muda. O resto do tema continua igual.
 
-1. Abra a paleta de comandos e rode **GNZ: Escolher cor de destaque**.
+1. Abra a paleta de comandos e rode **GNZ Theme: Escolher cor de destaque**.
 2. Passe pela lista com as setas para ver a prévia. `Enter` mantém a cor e `Esc` cancela.
 
 3. Quer outra cor? Escolha **Escolher qualquer cor…**. O seletor abre ao lado do editor: arraste no quadro, mova o matiz ou digite o código hexadecimal.
@@ -58,8 +83,8 @@ Abra a paleta (`Ctrl+Shift+P` ou `Cmd+Shift+P`) e digite "GNZ":
 
 | Comando | O que faz |
 | --- | --- |
-| **GNZ: Escolher cor de destaque** | Troca a cor de destaque, com prévia ao vivo |
-| **GNZ: Abrir o guia de boas-vindas** | Abre o guia de três passos |
+| **GNZ Theme: Escolher cor de destaque** | Troca a cor de destaque, com prévia ao vivo |
+| **GNZ Theme: Abrir o guia de boas-vindas** | Abre o guia de três passos |
 
 ## Paleta
 
@@ -81,9 +106,9 @@ Abra a paleta (`Ctrl+Shift+P` ou `Cmd+Shift+P`) e digite "GNZ":
 
 **GNZ Theme** is a dark, high-contrast theme for VS Code. The whole interface shares one dark background (`#121314`), Electric Lime (`#CCFF00`) marks what matters, and code keeps the default VS Code syntax colors (Dark+ / Dark Modern).
 
-**Install:** open the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`), search for **GNZ Theme**, keep **Auto Update** checked and click **Install**. Then open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`), run **Preferences: Color Theme** and choose **GNZ Theme**.
+**Install:** open the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`), search for **GNZ Theme**, keep **Auto Update** checked and click **Install**. Then open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`), run **Preferences: Color Theme** and choose **GNZ Theme**. If your VS Code is in Portuguese, run **Developer: Reload Window** to see the commands in your language.
 
-**Choose your accent color:** run **GNZ: Choose Accent Color**.
+**Choose your accent color:** run **GNZ Theme: Choose Accent Color**.
 
 - Move through the list with the arrow keys to preview each color live. `Enter` keeps it, `Esc` cancels.
 - **Pick any color…** opens a color picker beside your editor. Typing a hex is optional.
@@ -93,7 +118,7 @@ Abra a paleta (`Ctrl+Shift+P` ou `Cmd+Shift+P`) e digite "GNZ":
 
 **Square bars:** if you prefer the classic layout to the rounded modern one, set `"workbench.experimental.modernUI": false` in your `settings.json`. This is an experimental VS Code setting, not part of the theme, and its name may change.
 
-**Guide:** run **GNZ: Open Getting Started Guide** for a three-step tour. Commands and guide are available in English and Brazilian Portuguese, following your VS Code display language.
+**Guide:** run **GNZ Theme: Open Getting Started Guide** for a three-step tour. Commands and guide are available in English and Brazilian Portuguese, following your VS Code display language.
 
 Questions or problems? [Open an issue](https://github.com/barbaragianazi/gnz-theme-vscode/issues).
 
