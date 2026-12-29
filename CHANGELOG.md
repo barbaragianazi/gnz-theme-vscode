@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4 — 2026-12-28
+
+- README: screenshots of the accent color list, the color picker and its readability warning.
+
 ## 0.3.3 — 2026-12-28
 
 - The commands now start with **GNZ Theme** in the Command Palette: **GNZ Theme: Choose Accent Color** and **GNZ Theme: Open Getting Started Guide**.
