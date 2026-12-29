@@ -1,8 +1,8 @@
 {
   "name": "gnz-theme",
   "displayName": "GNZ Theme",
-  "description": "A dark, high-contrast theme with Electric Lime accents, based on the GNZ visual identity. Pick any accent color with one command.",
-  "version": "0.3.1",
+  "description": "Tema escuro de alto contraste, com a cor de destaque que você escolher.",
+  "version": "0.3.2",
   "publisher": "barbaragianazi",
   "author": {
     "name": "Bárbara Gianazi"
@@ -35,14 +35,16 @@
     "lime",
     "high contrast",
     "minimal",
-    "gnz"
+    "gnz",
+    "tema",
+    "tema escuro"
   ],
   "contributes": {
     "themes": [
       {
-        "label": "GNZ Dark",
+        "label": "GNZ Theme",
         "uiTheme": "vs-dark",
-        "path": "./themes/gnz-dark-color-theme.json"
+        "path": "./themes/gnz-color-theme.json"
       }
     ],
     "commands": [
