@@ -58,12 +58,27 @@ Só o destaque muda. O resto do tema continua igual.
 1. Abra a paleta de comandos e rode **GNZ Theme: Escolher cor de destaque**.
 2. Passe pela lista com as setas para ver a prévia. `Enter` mantém a cor e `Esc` cancela.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/barbaragianazi/gnz-theme-vscode/main/docs/images/accent-list.png" alt="Lista de cores de destaque: Rosa, Ciano, Laranja, Violeta, Azul-céu, escolher qualquer cor e voltar ao Electric Lime" width="600">
+</p>
+
 3. Quer outra cor? Escolha **Escolher qualquer cor…**. O seletor abre ao lado do editor: arraste no quadro, mova o matiz ou digite o código hexadecimal.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/barbaragianazi/gnz-theme-vscode/main/docs/images/accent-picker.png" alt="Seletor de cor de destaque com quadro de cores, matiz, código hexadecimal e cor do texto" width="340">
+</p>
+
 - **Texto legível:** o texto das notificações e dos botões fica claro ou escuro conforme a cor. No seletor, você também pode definir isso em **Cor do texto sobre o destaque**.
-- **Avisos:** o seletor avisa quando a cor é escura demais, dificulta a leitura ou se parece com as cores de erro, alerta ou sucesso.
 - **Para voltar ao original:** rode o mesmo comando e escolha **Voltar ao Electric Lime**.
 - **Suas configurações:** a cor fica no seu `settings.json`, em `workbench.colorCustomizations` → `"[GNZ Theme]"`. As suas outras personalizações são mantidas.
+
+### O seletor avisa se a cor atrapalhar
+
+O aviso aparece na hora, sem impedir a sua escolha, quando a cor deixa o texto difícil de ler, é escura demais para o fundo ou se parece com as cores de erro, alerta ou sucesso.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/barbaragianazi/gnz-theme-vscode/main/docs/images/contrast-helper.png" alt="Aviso do seletor: o texto sobre esta cor ficará difícil de ler, tente outra opção de texto ou outra cor" width="480">
+</p>
 
 ## Barras quadradas ou arredondadas
 
