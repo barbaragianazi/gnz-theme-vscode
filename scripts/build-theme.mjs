@@ -102,7 +102,7 @@ for (const [k, e] of Object.entries(tokens.palette)) {
 
 if (errors.length) { console.error("Erros:\n- " + errors.join("\n- ")); process.exit(1); }
 
-// Mapa de chaves que usam a cor de destaque, lido pelo comando "GNZ: Choose Accent Color" (extension.js).
+// Mapa de chaves que usam a cor de destaque, lido pelo comando "GNZ Theme: Choose Accent Color" (extension.js).
 // solid → cor cheia; alpha → cor com transparência (chave: alfa em hex); text → texto sobre o destaque
 // (recalculado pelo contraste). statusBar.debuggingForeground fica de fora: o fundo dele é o aviso
 // laranja, não o destaque.

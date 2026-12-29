@@ -1,4 +1,4 @@
-// GNZ Theme: comando "GNZ: Choose Accent Color".
+// GNZ Theme: comando "GNZ Theme: Choose Accent Color".
 // Troca só a cor de destaque (o Electric Lime) gravando, nas configurações do usuário,
 // `workbench.colorCustomizations["[GNZ Theme]"]`. Nada mais do tema é alterado.
 // As chaves afetadas vêm de accent-keys.json, gerado por scripts/build-theme.mjs.
@@ -151,7 +151,7 @@ async function chooseAccent(vscode) {
   };
 
   const qp = vscode.window.createQuickPick();
-  qp.title = t("GNZ: Choose Accent Color");
+  qp.title = t("GNZ Theme: Choose Accent Color");
   qp.placeholder = t("Move through the list to preview. Enter to keep, Esc to cancel");
   qp.items = items;
   let done = false; // escolha confirmada, ou entrega para a caixa de cor personalizada
@@ -178,7 +178,7 @@ async function chooseAccent(vscode) {
     const customs = original?.[THEME_SCOPE] || {};
     const initial = normalizeHex(customs["badge.background"] || "") || accent.default;
     const initialText = textModeOf(customs, initial);
-    const panel = vscode.window.createWebviewPanel("gnzAccentPicker", t("GNZ: Accent Color"), vscode.ViewColumn.Beside, { enableScripts: true });
+    const panel = vscode.window.createWebviewPanel("gnzAccentPicker", t("GNZ Theme: Accent Color"), vscode.ViewColumn.Beside, { enableScripts: true });
     const nonce = require("crypto").randomBytes(16).toString("hex");
     panel.webview.html = pickerHtml({ nonce, cspSource: panel.webview.cspSource, initialHex: initial, initialText, foreground: accent.foreground, presets: PRESETS.map((p) => ({ ...p, label: t(p.label) })), background: accent.background, feedback: accent.feedback,
       strings: Object.fromEntries(Object.entries(STRINGS).map(([k, v]) => [k, t(v)])), lang: vscode.env.language });
