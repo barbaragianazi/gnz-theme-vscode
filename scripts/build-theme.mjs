@@ -1,4 +1,4 @@
-// Gera themes/gnz-dark-color-theme.json e docs/contraste.md.
+// Gera themes/gnz-color-theme.json, accent-keys.json e as tabelas de contraste do README.md.
 // As 4 cores oficiais vêm de tokens/brand.json. Se existir uma referência local privada
 // (opcional, fora do Git), o script confere se as cores coincidem com ela.
 // Uso: node scripts/build-theme.mjs          → gera os arquivos
@@ -66,7 +66,7 @@ const { tokenColors, semanticTokenColors } = read("tokens/vendor/vscode-dark-plu
 
 const theme = {
   $schema: "vscode://schemas/color-theme",
-  name: "GNZ Dark",
+  name: "GNZ Theme",
   type: "dark",
   semanticHighlighting: true,
   colors,
@@ -84,8 +84,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
 const fmt = (n) => n.toFixed(2).replace(".", ",");
 const verdict = (r) => (r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA texto grande / não-texto (≥3)" : "Abaixo de 3:1");
 
-let md = "# Contraste — GNZ Dark\n\nGerado por `scripts/build-theme.mjs`. Razões WCAG 2.x (luminância relativa sRGB). Cálculo de referência: não substitui teste com usuários nem revisão visual.\n\n";
-md += "## Pares da interface\n\n| Primeiro plano | Fundo | Cores | Razão | Nível |\n|---|---|---|---:|---|\n";
+let md = "#### Pares da interface\n\n| Primeiro plano | Fundo | Cores | Razão | Nível |\n|---|---|---|---:|---|\n";
 for (const [fg, bg] of tokens.contrastChecks) {
   const a = colors[fg], b = colors[bg];
   if (!a || !b) { errors.push(`contrastChecks: chave ausente (${fg} / ${bg})`); continue; }
@@ -93,7 +92,7 @@ for (const [fg, bg] of tokens.contrastChecks) {
   const r = ratio(a, b);
   md += `| \`${fg}\` | \`${bg}\` | ${a} / ${b} | ${fmt(r)}:1 | ${verdict(r)} |\n`;
 }
-md += "\n## Paleta sobre o fundo do editor e do realce de linha\n\n| Token | Valor | Status | Editor | Realce de linha |\n|---|---|---|---:|---:|\n";
+md += "\n#### Paleta sobre o fundo do editor e do realce de linha\n\n| Token | Valor | Status | Editor | Realce de linha |\n|---|---|---|---:|---:|\n";
 const editorBg = resolve("surface.editor"), sidebarBg = resolve("surface.subtle");
 for (const [k, e] of Object.entries(tokens.palette)) {
   if (!/^(fg|feedback|accent$|terminal)/.test(k)) continue;
@@ -120,10 +119,18 @@ for (const [k, ref] of Object.entries(tokens.workbench)) {
   else if (name === "accent.fg" && !NOT_ON_ACCENT.has(k)) accentKeys.text.push(k);
 }
 
+// As tabelas de contraste ficam no README, entre dois marcadores. O resto do README é escrito à mão
+const README_START = "<!-- contraste:inicio (gerado por npm run build, não editar à mão) -->";
+const README_END = "<!-- contraste:fim -->";
+const readme = readFileSync(join(root, "README.md"), "utf8");
+const [start, end] = [readme.indexOf(README_START), readme.indexOf(README_END)];
+if (start < 0 || end < start) { console.error("README.md: marcadores das tabelas de contraste ausentes ou fora de ordem."); process.exit(1); }
+const newReadme = readme.slice(0, start + README_START.length) + "\n\n" + md + "\n" + readme.slice(end);
+
 const outputs = {
-  "themes/gnz-dark-color-theme.json": JSON.stringify(theme, null, 2) + "\n",
+  "themes/gnz-color-theme.json": JSON.stringify(theme, null, 2) + "\n",
   "accent-keys.json": JSON.stringify(accentKeys, null, 2) + "\n",
-  "docs/contraste.md": md,
+  "README.md": newReadme,
 };
 if (process.argv.includes("--check")) {
   let stale = false;

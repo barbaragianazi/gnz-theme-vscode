@@ -4,7 +4,7 @@
   "walkthrough.title": "Boas-vindas ao GNZ Theme",
   "walkthrough.description": "Um tema escuro com uma cor de destaque que você pode trocar. São três passos rápidos.",
   "walkthrough.theme.title": "Aplicar o tema",
-  "walkthrough.theme.description": "Escolha **GNZ Dark** na lista.\n[Escolher tema de cor](command:workbench.action.selectTheme)",
+  "walkthrough.theme.description": "O VS Code não troca as cores sozinho. Clique no botão e escolha **GNZ Theme** na lista. Só precisa fazer isso uma vez.\n[Aplicar tema](command:workbench.action.selectTheme)",
   "walkthrough.theme.alt": "Logotipo do GNZ Theme",
   "walkthrough.accent.title": "Escolher a cor de destaque",
   "walkthrough.accent.description": "O Electric Lime é a cor da marca GNZ, mas você pode usar qualquer cor. O editor muda enquanto você passa pelas opções, e você mantém a que gostar.\n[Escolher cor de destaque](command:gnz.chooseAccentColor)",

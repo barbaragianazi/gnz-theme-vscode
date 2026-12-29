@@ -1,12 +1,14 @@
 // GNZ Theme: comando "GNZ: Choose Accent Color".
 // Troca só a cor de destaque (o Electric Lime) gravando, nas configurações do usuário,
-// `workbench.colorCustomizations["[GNZ Dark]"]`. Nada mais do tema é alterado.
+// `workbench.colorCustomizations["[GNZ Theme]"]`. Nada mais do tema é alterado.
 // As chaves afetadas vêm de accent-keys.json, gerado por scripts/build-theme.mjs.
 
 const accent = require("./accent-keys.json");
 const { pickerHtml, STRINGS } = require("./picker.html.js");
 
-const THEME_SCOPE = "[GNZ Dark]";
+const THEME_NAME = "GNZ Theme"; // igual ao label do tema em package.json
+const THEME_SCOPE = `[${THEME_NAME}]`;
+const OLD_NAME = "GNZ Dark"; // nome até a 0.3.1, usado só para migrar as configurações de quem já usava
 const OWNED_KEYS = [...accent.solid, ...accent.text, ...Object.keys(accent.alpha)];
 
 const PRESETS = [
@@ -83,6 +85,38 @@ function removeOverrides(current) {
   return next;
 }
 
+// Passa o bloco do nome antigo para o novo. Se os dois existirem, vale o que está no novo
+function migrateScope(customs) {
+  const old = `[${OLD_NAME}]`;
+  if (!customs || !(old in customs)) return customs;
+  const { [old]: moved, ...next } = customs;
+  next[THEME_SCOPE] = { ...moved, ...next[THEME_SCOPE] };
+  return next;
+}
+
+const THEME_SETTINGS = ["workbench.colorTheme", "workbench.preferredDarkColorTheme", "workbench.preferredLightColorTheme", "workbench.preferredHighContrastColorTheme", "workbench.preferredHighContrastLightColorTheme"];
+const SCOPED_SETTINGS = ["workbench.colorCustomizations", "editor.tokenColorCustomizations", "editor.semanticTokenColorCustomizations"];
+
+// Atualiza as configurações de quem usava o tema com o nome antigo. Sem o nome antigo, não grava nada
+async function migrateOldName(vscode) {
+  const config = vscode.workspace.getConfiguration();
+  const targets = [["globalValue", vscode.ConfigurationTarget.Global], ["workspaceValue", vscode.ConfigurationTarget.Workspace]];
+  const save = async (key, value, target) => {
+    try { await config.update(key, value, target); } catch (e) { console.error("GNZ Theme: não foi possível atualizar " + key, e); }
+  };
+  for (const [field, target] of targets) {
+    // As cores vêm antes do tema, para ele já abrir com o destaque escolhido
+    for (const key of SCOPED_SETTINGS) {
+      const value = config.inspect(key)?.[field];
+      const next = migrateScope(value);
+      if (next !== value) await save(key, next, target);
+    }
+    for (const key of THEME_SETTINGS) {
+      if (config.inspect(key)?.[field] === OLD_NAME) await save(key, THEME_NAME, target);
+    }
+  }
+}
+
 async function chooseAccent(vscode) {
   // Textos traduzidos pelo idioma do VS Code. Em inglês, t() devolve o próprio texto
   const t = vscode.l10n.t;
@@ -112,7 +146,7 @@ async function chooseAccent(vscode) {
     if (hex) await previewHex(hex, text);
     else await previewReset();
     const active = vscode.workspace.getConfiguration("workbench").get("colorTheme");
-    const set = active === "GNZ Dark" ? t("GNZ accent color set to {0}.", hex) : t("GNZ accent color set to {0}. It shows up when the GNZ Dark theme is active.", hex);
+    const set = active === THEME_NAME ? t("GNZ accent color set to {0}.", hex) : t("GNZ accent color set to {0}. It shows up when GNZ Theme is active.", hex);
     vscode.window.showInformationMessage(hex ? set : t("GNZ accent color is back to Electric Lime."));
   };
 
@@ -173,6 +207,8 @@ function activate(context) {
     vscode.commands.registerCommand("gnz.openGuide", openGuide)
   );
 
+  migrateOldName(vscode);
+
   // Uma única vez por instalação: convida para o guia, sem abrir nada sozinho
   if (!context.globalState.get("gnz.guideOffered")) {
     context.globalState.update("gnz.guideOffered", true);
@@ -185,4 +221,4 @@ function activate(context) {
 
 function deactivate() {}
 
-module.exports = { activate, deactivate, normalizeHex, textOn, contrast, buildOverrides, mergeCustomizations, removeOverrides, OWNED_KEYS, PRESETS, textModeOf };
+module.exports = { activate, deactivate, normalizeHex, textOn, contrast, buildOverrides, mergeCustomizations, removeOverrides, OWNED_KEYS, PRESETS, textModeOf, migrateScope, migrateOldName };

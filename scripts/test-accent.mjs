@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { readFileSync, existsSync } from "node:fs";
 const require = createRequire(import.meta.url);
 const x = require("../extension.js");
-const theme = JSON.parse(readFileSync(new URL("../themes/gnz-dark-color-theme.json", import.meta.url), "utf8"));
+const theme = JSON.parse(readFileSync(new URL("../themes/gnz-color-theme.json", import.meta.url), "utf8"));
 
 assert.equal(x.normalizeHex("ff4d8d"), "#FF4D8D");
 assert.equal(x.normalizeHex(" #f48 "), "#FF4488");
@@ -34,19 +34,40 @@ for (const [k, v] of Object.entries(theme.colors)) {
 assert.ok(!/CCFF00/i.test(JSON.stringify([theme.tokenColors, theme.semanticTokenColors])), "Lime na sintaxe");
 
 // Mescla: preserva o que a pessoa já tinha, em qualquer escopo
-const before = { "editor.background": "#000000", "[GNZ Dark]": { "editor.foreground": "#FFFFFF" }, "[Other]": { "badge.background": "#123456" } };
+const before = { "editor.background": "#000000", "[GNZ Theme]": { "editor.foreground": "#FFFFFF" }, "[Other]": { "badge.background": "#123456" } };
 const merged = x.mergeCustomizations(before, x.buildOverrides("#FF4D8D"));
 assert.equal(merged["editor.background"], "#000000");
-assert.equal(merged["[GNZ Dark]"]["editor.foreground"], "#FFFFFF");
-assert.equal(merged["[GNZ Dark]"]["badge.background"], "#FF4D8D");
+assert.equal(merged["[GNZ Theme]"]["editor.foreground"], "#FFFFFF");
+assert.equal(merged["[GNZ Theme]"]["badge.background"], "#FF4D8D");
 assert.deepEqual(merged["[Other]"], before["[Other]"]);
 // Trocar de cor duas vezes não deixa resíduo
 const twice = x.mergeCustomizations(merged, x.buildOverrides("#00E5FF"));
-assert.equal(twice["[GNZ Dark]"]["badge.background"], "#00E5FF");
+assert.equal(twice["[GNZ Theme]"]["badge.background"], "#00E5FF");
 // Voltar ao Lime remove só o que o comando gravou
 const reset = x.removeOverrides(twice);
-assert.deepEqual(reset["[GNZ Dark]"], { "editor.foreground": "#FFFFFF" });
-assert.equal(x.removeOverrides(x.mergeCustomizations({}, lime))["[GNZ Dark]"], undefined);
+assert.deepEqual(reset["[GNZ Theme]"], { "editor.foreground": "#FFFFFF" });
+assert.equal(x.removeOverrides(x.mergeCustomizations({}, lime))["[GNZ Theme]"], undefined);
+// Migração do nome antigo do tema
+{
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const store = {
+    globalValue: { "workbench.colorTheme": "GNZ Dark", "workbench.preferredDarkColorTheme": "Monokai",
+      "workbench.colorCustomizations": { "a": "#000000", "[GNZ Dark]": { "badge.background": "#FF4D8D", "x": "1" }, "[GNZ Theme]": { "x": "2" }, "[Other]": { "y": "3" } } },
+    workspaceValue: {},
+  };
+  let writes = 0;
+  const vscode = { ConfigurationTarget: { Global: "globalValue", Workspace: "workspaceValue" }, workspace: { getConfiguration: () => ({
+    inspect: (k) => ({ globalValue: store.globalValue[k], workspaceValue: store.workspaceValue[k] }),
+    update: async (k, v, t) => { writes++; store[t][k] = v; } }) } };
+  await x.migrateOldName(vscode);
+  assert.equal(store.globalValue["workbench.colorTheme"], pkg.contributes.themes[0].label);
+  assert.equal(store.globalValue["workbench.preferredDarkColorTheme"], "Monokai");
+  assert.deepEqual(store.globalValue["workbench.colorCustomizations"], { "a": "#000000", "[GNZ Theme]": { "badge.background": "#FF4D8D", "x": "2" }, "[Other]": { "y": "3" } });
+  assert.deepEqual(store.workspaceValue, {});
+  assert.equal(writes, 2);
+  await x.migrateOldName(vscode);
+  assert.equal(writes, 2, "sem o nome antigo, nada é gravado");
+}
 // Avisos do seletor (roda a função do webview com cores conhecidas)
 {
   const { pickerHtml } = require("../picker.html.js");
