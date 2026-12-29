@@ -1,5 +1,5 @@
 {
-  "description": "Tokens específicos do tema GNZ para VS Code. Os primitivos 'brand:*' são lidos de tokens/brand.json. Todo token novo tem status: 'aprovado' (decisão registrada em docs/decisoes.md) ou 'proposta' (aguarda aprovação). Referências: 'nome' ou 'nome/AA' (AA = alfa em hex).",
+  "description": "Tokens específicos do tema GNZ para VS Code. Os primitivos 'brand:*' são lidos de tokens/brand.json. Todo token novo tem status: 'aprovado' (já aprovado pela autora) ou 'proposta' (aguarda aprovação). Referências: 'nome' ou 'nome/AA' (AA = alfa em hex).",
   "palette": {
     "brand.lime":        { "ref": "brand:electric-lime", "status": "oficial" },
     "brand.carbon":      { "ref": "brand:carbon-black",  "status": "oficial" },
